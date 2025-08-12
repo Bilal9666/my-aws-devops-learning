@@ -1,0 +1,16 @@
+# Day 1 - S3 Hands-on
+
+# Create bucket
+aws s3 mb s3://my-first-devops-bucket-<name> --region ap-south-1
+
+# Create file
+echo "Hello from Day 1 AWS DevOps!" > hello.txt
+
+# Upload file
+aws s3 cp hello.txt s3://my-first-devops-bucket-<name>
+
+# Make object public
+aws s3api put-object-acl --bucket my-first-devops-bucket-<name> --key hello.txt --acl public-read
+
+# Delete bucket and objects
+aws s3 rb s3://my-first-devops-bucket-<name> --force
